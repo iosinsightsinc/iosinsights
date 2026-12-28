@@ -430,7 +430,8 @@ export default function MyApproach() {
                                                 fontFamily: "var(--font-serif)", 
                                                 color: "var(--color-text-dark)", 
                                                 fontSize: "1.3rem",
-                                                fontWeight: 500
+                                                fontWeight: 500,
+                                                lineHeight: 1.3
                                             }}>
                                                 {item.title}
                                             </span>
@@ -533,7 +534,8 @@ export default function MyApproach() {
                                                     fontFamily: "var(--font-serif)", 
                                                     color: "var(--color-text-dark)", 
                                                     fontSize: "1.25rem",
-                                                    fontWeight: 500
+                                                    fontWeight: 500,
+                                                    lineHeight: 1.3
                                                 }}>
                                                     {item.title}
                                                 </span>
