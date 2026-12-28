@@ -208,7 +208,7 @@ export default function ServicesPage() {
                     Not Sure Where to Start?
                 </h2>
                 <p style={{ color: "rgba(252, 246, 242,0.7)", fontWeight: 400, maxWidth: "500px", margin: "0 auto 2.5rem", fontSize: "1.2rem", lineHeight: 1.9 }}>
-                    Connect with me for a free 15-minute telephone consultation and we'll help you find the right path forward.
+                    Connect with me for a free 15-minute telephone call and we'll help you find the right path forward.
                 </p>
                 <a href="https://iosinsights.janeapp.com/" target="_blank" rel="noreferrer" className="btn-light">
                     Connect with Me

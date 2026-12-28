@@ -1,52 +1,94 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Clock, FileText, AlertCircle } from "lucide-react";
+import { ChevronDown, Clock, FileText, AlertCircle, CalendarDays } from "lucide-react";
 import FloatingOrbs from "./FloatingOrbs";
+
+const Strong = ({ children }) => (
+    <strong style={{ fontWeight: 700 }}>{children}</strong>
+);
+
+const noteStyle = {
+    color: "var(--color-text-muted)", fontWeight: 300,
+    fontSize: "0.95rem", lineHeight: 1.8,
+};
 
 const individualFees = [
     {
         title: "Virtual Meet & Greet",
-        description: "A brief consultation to ask questions, learn more about my approach, and get a sense of whether working together feels like the right fit.",
-        detail: "25 minutes",
+        description: "A brief introductory consultation to ask questions, learn more about my therapeutic approach, and explore whether working together feels like the right fit.",
+        detail: "20 minutes",
         price: "$100",
     },
     {
-        title: "Intake Appointment",
-        description: "Intake appointments are longer sessions designed to explore your concerns, relevant history, current challenges, and goals for therapy. This helps us begin building a clearer understanding of what support may be most helpful.",
+        title: "Initial Intake Appointment",
+        description: "Our first clinical appointment provides an opportunity to explore your presenting concerns, relevant personal history, current challenges, and goals for therapy. This longer session allows us to begin developing a shared understanding of your experiences and identify an approach to care that reflects your individual needs.",
         detail: "80 minutes",
-        price: "$300",
+        price: "$375",
     },
 ];
 
 const followUpFees = [
-    { label: "50-minute session", price: "$200" },
-    { label: "80-minute session", price: "$300" },
+    { duration: "25-minute", name: "brief session", price: "$125" },
+    { duration: "50-minute", name: "standard session", price: "$250" },
+    { duration: "80-minute", name: "extended session", price: "$375" },
+];
+
+const additionalTimeFees = [
+    { duration: "10 additional minutes", price: "$50" },
+    { duration: "15 additional minutes", price: "$75" },
 ];
 
 const faqItems = [
     {
-        question: "What is the difference between a meet & greet and an intake?",
-        answer: "A meet & greet is a shorter consultation that gives you space to ask questions, learn about my approach, and decide whether it feels like a good fit. An intake is a fuller clinical appointment where we begin exploring your concerns, history, and therapy goals in greater depth.",
+        question: "What is the difference between a Meet & Greet and an intake appointment?",
+        answer: [
+            "A Meet & Greet is a 20-minute introductory consultation intended to help you learn about my approach, ask questions, and determine whether we may be a good therapeutic fit. It is not a full clinical assessment or therapy session.",
+            "An intake is an 80-minute clinical appointment where we explore your concerns, relevant history, and therapeutic goals in greater depth to begin developing an individualized treatment approach.",
+        ],
     },
     {
         question: "Do you offer both virtual and in-person appointments?",
-        answer: "Yes. Intake and follow-up appointments are available both virtually and in person.",
+        answer: [
+            "Yes. Intake and follow-up appointments are available virtually or in person. Meet & Greet consultations are offered virtually.",
+        ],
     },
     {
-        question: "How do I know whether to book a 50-minute or 80-minute follow-up session?",
-        answer: "A 50-minute session is the standard length for most follow-up appointments. An 80-minute session may be a better fit if you would benefit from more time for deeper processing, more complex concerns, or a slower pace.",
+        question: "How do I know which session length to book?",
+        answer: [
+            "Session length can be tailored to your therapeutic needs, preferences, and the type of work we are doing together.",
+            <ul key="lengths" className="list-disc pl-6 space-y-2">
+                <li><Strong>25 minutes:</Strong> Brief check-ins, focused follow-ups, or addressing a specific concern.</li>
+                <li><Strong>50 minutes:</Strong> Standard therapy sessions suitable for most ongoing therapeutic work.</li>
+                <li><Strong>80 minutes:</Strong> Extended sessions that allow additional space for deeper emotional processing, complex concerns, or therapeutic work that benefits from a slower pace.</li>
+            </ul>,
+            "If you are unsure which option is most appropriate, we can discuss this together.",
+        ],
+    },
+    {
+        question: "What happens if my appointment runs longer than scheduled?",
+        answer: [
+            "Occasionally, additional time may be helpful to bring a therapeutic conversation to a meaningful close. Where scheduling permits, sessions may be extended by 10 or 15 minutes at the rates listed above.",
+            "Any extension and associated fee will be discussed and agreed upon beforehand. Additional time will not be billed without prior discussion and agreement.",
+        ],
     },
     {
         question: "How much does a psychodiagnostic assessment cost?",
-        answer: "Because assessments are individualized, pricing depends on the referral question, the time involved, and the assessment tools required. Please contact me directly to discuss your needs and receive more detailed information.",
+        answer: [
+            "Assessment fees vary depending on the referral question, complexity of concerns, clinical time involved, and standardized measures required. Please contact me directly to discuss your assessment needs and receive more detailed pricing information.",
+        ],
     },
     {
-        question: "Do you provide reports or consultation letters?",
-        answer: "Yes. Reports for insurance, third parties, or physician consultation are available for $300 per report.",
+        question: "Do you provide clinical reports or consultation letters?",
+        answer: [
+            "Yes. Where clinically appropriate, reports for insurance providers, third parties, or physician consultation may be prepared.",
+            "Reports are billed according to the total time required, at a rate of $375 per 80 minutes. More detailed or comprehensive reports may require additional preparation time, which will be billed proportionately at the same rate.",
+        ],
     },
     {
         question: "Do you offer couples therapy?",
-        answer: "No. At this time, I provide individual services only.",
+        answer: [
+            "No. At this time, I provide individual psychological services only.",
+        ],
     },
 ];
 
@@ -76,9 +118,36 @@ export default function FeesAndFAQ() {
                     <p style={{
                         color: "var(--color-text-muted)", fontWeight: 300,
                         fontSize: "1.1rem", lineHeight: 1.9,
-                        maxWidth: "600px", margin: "0 auto",
+                        maxWidth: "680px", margin: "0 auto",
                     }}>
-                        Choosing support can feel like a big step, and having clear information can make that process a little easier. Below you'll find my current service options and fees.
+                        Choosing to seek support can feel like a significant step, and having clear information about services and fees can make that process a little easier. Below, you'll find information about my appointment options, fees, and answers to some frequently asked questions.
+                    </p>
+                </motion.div>
+                <motion.div
+                    role="note"
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.15 }}
+                    style={{
+                        display: "flex", alignItems: "flex-start", gap: "0.75rem",
+                        maxWidth: "760px", margin: "2rem auto 0", padding: "1rem 1.25rem",
+                        backgroundColor: "rgba(181, 123, 102, 0.08)",
+                        border: "1px solid rgba(181, 123, 102, 0.25)",
+                        borderRadius: "1rem", textAlign: "left",
+                    }}
+                >
+                    <CalendarDays
+                        size={18}
+                        strokeWidth={1.5}
+                        style={{ color: "var(--color-wine)", flexShrink: 0, marginTop: "0.25rem" }}
+                        aria-hidden="true"
+                    />
+                    <p style={{
+                        color: "var(--color-text-muted)", fontWeight: 400,
+                        fontSize: "0.9rem", lineHeight: 1.7,
+                    }}>
+                        Updated service fees take effect <strong>January 1, 2027</strong>.
                     </p>
                 </motion.div>
             </div>
@@ -130,16 +199,16 @@ export default function FeesAndFAQ() {
                                     {item.detail && (
                                         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                                             <Clock size={16} strokeWidth={1.5} style={{ color: "var(--color-wine)" }} />
-                                            <span style={{
-                                                color: "var(--color-text-muted)", fontSize: "0.85rem", fontWeight: 400,
+                                            <strong style={{
+                                                color: "var(--color-text-muted)", fontSize: "0.95rem", fontWeight: 700,
                                             }}>
                                                 {item.detail}
-                                            </span>
+                                            </strong>
                                         </div>
                                     )}
                                     <span style={{
                                         fontFamily: "var(--font-serif)", fontSize: "1.6rem",
-                                        color: "var(--color-wine)", fontWeight: 500,
+                                        color: "var(--color-wine)", fontWeight: 700,
                                         marginLeft: "auto",
                                     }}>
                                         {item.price}
@@ -173,25 +242,81 @@ export default function FeesAndFAQ() {
                             color: "var(--color-text-muted)", fontWeight: 300,
                             fontSize: "0.95rem", lineHeight: 1.8, marginBottom: "1.5rem",
                         }}>
-                            Follow-up sessions are available virtually or in person, depending on your preferences and needs.
+                            Follow-up sessions offer a collaborative space to explore ongoing concerns, process experiences, develop insight, and work toward your therapeutic goals. Sessions are available virtually or in person, with different appointment lengths to accommodate individual needs and preferences.
                         </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             {followUpFees.map((item, i) => (
                                 <div key={i} style={{
                                     backgroundColor: "var(--color-cream)",
-                                    borderRadius: "1rem", padding: "1.5rem 2rem",
+                                    borderRadius: "1rem", padding: "1.5rem",
                                     border: "1px solid rgba(217, 187, 186,0.25)",
-                                    display: "flex", alignItems: "center", justifyContent: "space-between",
+                                    display: "flex", flexDirection: "column", alignItems: "flex-start",
+                                    justifyContent: "space-between", gap: "0.75rem",
                                 }}>
-                                    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                                        <Clock size={16} strokeWidth={1.5} style={{ color: "var(--color-wine)" }} />
-                                        <span style={{ color: "var(--color-text-dark)", fontSize: "1rem", fontWeight: 400 }}>
-                                            {item.label}
+                                    <div style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
+                                        <Clock size={16} strokeWidth={1.5} style={{ color: "var(--color-wine)", flexShrink: 0, marginTop: "0.25rem" }} />
+                                        <span style={{ color: "var(--color-text-muted)", fontSize: "1rem", fontWeight: 400 }}>
+                                            <strong style={{ fontWeight: 700 }}>{item.duration}</strong> {item.name}
                                         </span>
                                     </div>
                                     <span style={{
-                                        fontFamily: "var(--font-serif)", fontSize: "1.4rem",
-                                        color: "var(--color-wine)", fontWeight: 500,
+                                        fontFamily: "var(--font-serif)", fontSize: "1.6rem",
+                                        color: "var(--color-wine)", fontWeight: 700,
+                                    }}>
+                                        {item.price}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </motion.div>
+
+                {/* Additional Session Time */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7 }}
+                    className="mt-8"
+                >
+                    <div style={{
+                        backgroundColor: "var(--color-cream-dark)",
+                        borderRadius: "1.25rem", padding: "2.5rem",
+                        border: "1px solid rgba(217, 187, 186,0.2)",
+                    }}>
+                        <h3 style={{
+                            fontFamily: "var(--font-serif)", fontSize: "1.5rem",
+                            color: "var(--color-text-dark)", marginBottom: "0.75rem", lineHeight: 1.2,
+                        }}>
+                            Additional Session Time
+                        </h3>
+                        <p style={{
+                            color: "var(--color-text-muted)", fontWeight: 300,
+                            fontSize: "0.95rem", lineHeight: 1.8, marginBottom: "0.75rem",
+                        }}>
+                            I recognize that meaningful therapeutic work does not always fit neatly within a scheduled appointment. At times, additional minutes may be helpful to support emotional processing, therapeutic closure, or the completion of important clinical discussions.
+                        </p>
+                        <p style={{
+                            color: "var(--color-text-muted)", fontWeight: 300,
+                            fontSize: "0.95rem", lineHeight: 1.8, marginBottom: "1.25rem",
+                        }}>
+                            Where clinically appropriate and scheduling permits, additional time may be accommodated at the following rates:
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {additionalTimeFees.map((item, i) => (
+                                <div key={i} style={{
+                                    backgroundColor: "var(--color-cream)",
+                                    borderRadius: "1rem", padding: "1.25rem 1.5rem",
+                                    border: "1px solid rgba(217, 187, 186,0.25)",
+                                    display: "flex", alignItems: "center", justifyContent: "space-between",
+                                    flexWrap: "wrap", gap: "0.75rem",
+                                }}>
+                                    <span style={{ color: "var(--color-text-muted)", fontSize: "0.95rem", fontWeight: 700 }}>
+                                        {item.duration}
+                                    </span>
+                                    <span style={{
+                                        fontFamily: "var(--font-serif)", fontSize: "1.5rem",
+                                        color: "var(--color-wine)", fontWeight: 700,
                                     }}>
                                         {item.price}
                                     </span>
@@ -200,10 +325,9 @@ export default function FeesAndFAQ() {
                         </div>
                         <p style={{
                             color: "var(--color-text-muted)", fontWeight: 300,
-                            fontSize: "0.85rem", lineHeight: 1.7, marginTop: "1.25rem",
-                            fontStyle: "italic",
+                            fontSize: "0.95rem", lineHeight: 1.8, marginTop: "1.5rem",
                         }}>
-                            If additional time is needed beyond your scheduled appointment, it is billed at $25 per additional 15 minutes.
+                            Any additional session time and associated fees will be discussed and mutually agreed upon before an extension is provided or billed. This ensures transparency and allows us to make informed decisions about how best to use our time together.
                         </p>
                     </div>
                 </motion.div>
@@ -232,13 +356,19 @@ export default function FeesAndFAQ() {
                             fontFamily: "var(--font-serif)", fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
                             color: "var(--color-cream)", lineHeight: 1.2, marginBottom: "1.5rem",
                         }}>
-                            Psychodiagnostic Assessment
+                            Psychodiagnostic Assessments
                         </h3>
                         <p style={{
                             color: "rgba(252, 246, 242, 0.7)", fontWeight: 300,
                             fontSize: "1.05rem", lineHeight: 1.9,
                         }}>
-                            Psychodiagnostic assessments are tailored to the individual and may vary depending on the reason for referral, the complexity of concerns, the clinical time required, and the formal assessment measures involved. Please contact me for more information about assessment options and pricing.
+                            Psychodiagnostic assessments are individualized based on the referral question, presenting concerns, clinical complexity, and assessment measures required. The process may include clinical interviews, standardized measures, diagnostic exploration, and recommendations tailored to your needs.
+                        </p>
+                        <p style={{
+                            color: "rgba(252, 246, 242, 0.7)", fontWeight: 300,
+                            fontSize: "1.05rem", lineHeight: 1.9, marginTop: "1.25rem",
+                        }}>
+                            <strong style={{ fontWeight: 700, color: "var(--color-cream)" }}>Pricing varies.</strong> Please contact me to discuss assessment options, availability, and associated fees.
                         </p>
                     </div>
                     <div className="space-y-6">
@@ -253,21 +383,43 @@ export default function FeesAndFAQ() {
                                     fontFamily: "var(--font-serif)", fontSize: "1.2rem",
                                     color: "var(--color-cream)",
                                 }}>
-                                    Report Completion
+                                    Clinical Reports & Consultation Letters
                                 </h4>
                             </div>
                             <p style={{
                                 color: "var(--color-cream)", fontWeight: 400,
                                 fontSize: "1rem", lineHeight: 1.8, marginBottom: "1rem",
                             }}>
-                                Reports prepared for insurance, third parties, or physician consultation.
+                                Written reports for insurance providers, third parties, or physician consultations may be prepared where clinically appropriate.
                             </p>
-                            <span style={{
-                                fontFamily: "var(--font-serif)", fontSize: "1.8rem",
-                                color: "var(--color-cream)", fontWeight: 600,
+                            <p style={{
+                                color: "var(--color-cream)", fontWeight: 400,
+                                fontSize: "1rem", lineHeight: 1.8, marginBottom: "1rem",
                             }}>
-                                $300 <span style={{ fontSize: "0.95rem", fontWeight: 400, color: "var(--color-cream)" }}>per report</span>
-                            </span>
+                                Reports are billed based on the total clinical time required for their preparation, using the equivalent rate of an 80-minute extended session.
+                            </p>
+                            <div style={{
+                                display: "flex", alignItems: "center", justifyContent: "space-between",
+                                flexWrap: "wrap", gap: "0.75rem",
+                                borderTop: "1px solid rgba(252, 246, 242, 0.2)", paddingTop: "1rem",
+                            }}>
+                                <span style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--color-cream)", fontSize: "0.95rem", fontWeight: 700 }}>
+                                    <Clock size={16} strokeWidth={1.5} style={{ color: "var(--color-lilac)" }} />
+                                    80 minutes
+                                </span>
+                                <span style={{
+                                    fontFamily: "var(--font-serif)", fontSize: "1.8rem",
+                                    color: "var(--color-cream)", fontWeight: 700,
+                                }}>
+                                    $375
+                                </span>
+                            </div>
+                            <p style={{
+                                color: "var(--color-cream)", fontWeight: 400,
+                                fontSize: "1rem", lineHeight: 1.8, marginTop: "1rem",
+                            }}>
+                                The time required may vary depending on the purpose, complexity, level of detail, and extent of clinical documentation or record review involved. More comprehensive reports may require additional time beyond 80 minutes and will be billed accordingly, at the same proportional rate.
+                            </p>
                         </div>
                         <div style={{
                             display: "flex", alignItems: "flex-start", gap: "0.75rem",
@@ -286,6 +438,54 @@ export default function FeesAndFAQ() {
                     </div>
                 </div>
             </motion.div>
+
+            {/* A Note About Fees & Accessibility */}
+            <div className="max-w-5xl mx-auto px-6 md:px-12 pt-20">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7 }}
+                    className="p-6 md:p-10"
+                    style={{
+                        backgroundColor: "var(--color-cream-dark)",
+                        borderRadius: "1.25rem",
+                        border: "1px solid rgba(217, 187, 186,0.2)",
+                    }}
+                >
+                    <h3 style={{
+                        fontFamily: "var(--font-serif)", fontSize: "1.5rem",
+                        color: "var(--color-text-dark)", marginBottom: "1rem", lineHeight: 1.2,
+                    }}>
+                        A Note About Fees & Accessibility
+                    </h3>
+                    <div className="space-y-4">
+                        <p style={noteStyle}>
+                            I recognize that the financial cost of therapy can create meaningful barriers to accessing and maintaining psychological care. Since establishing iOS Insights INC in 2023, I have intentionally maintained my original service fees, despite increasing operational costs and professional fee recommendations.
+                        </p>
+                        <p style={noteStyle}>
+                            As my practice has continued to grow, so too have the administrative, operational, and professional demands associated with providing comprehensive psychological services. Effective January 1, 2027, fees have been adjusted to better reflect these evolving demands and support the long-term sustainability of my practice.
+                        </p>
+                        <p style={noteStyle}>
+                            These adjustments take into consideration the{" "}
+                            <a
+                                href="https://psychologistsassociation.ab.ca/recommended-fee-schedule"
+                                target="_blank"
+                                rel="noreferrer"
+                                style={{ color: "var(--color-wine-dark)", fontWeight: 500, textDecoration: "underline", textUnderlineOffset: "3px" }}
+                            >
+                                Psychologists’ Association of Alberta's Recommended Fee Schedule
+                            </a>, alongside the increasing costs of maintaining a sustainable private practice.
+                        </p>
+                        <p style={noteStyle}>
+                            I recognize that changes in fees may impact clients differently, particularly those navigating financial constraints or limited insurance coverage. This decision has been made thoughtfully, with consideration for both the accessibility of services and the resources necessary to maintain high-quality psychological care.
+                        </p>
+                        <p style={noteStyle}>
+                            My commitment to providing compassionate, collaborative, trauma-informed, and individualized care remains unchanged.
+                        </p>
+                    </div>
+                </motion.div>
+            </div>
 
             {/* FAQ Section */}
             <div className="max-w-4xl mx-auto px-6 md:px-12 py-24">
@@ -325,6 +525,7 @@ export default function FeesAndFAQ() {
                             >
                                 <button
                                     onClick={() => setOpenFAQ(isOpen ? null : i)}
+                                    aria-expanded={isOpen}
                                     className="w-full text-left flex justify-between items-center px-6 py-5 cursor-pointer"
                                 >
                                     <span style={{
@@ -364,7 +565,13 @@ export default function FeesAndFAQ() {
                                                     lineHeight: 1.8,
                                                 }}
                                             >
-                                                {item.answer}
+                                                <div className="space-y-4">
+                                                    {item.answer.map((block, j) => (
+                                                        typeof block === "string"
+                                                            ? <p key={j} style={{ fontSize: "inherit", lineHeight: "inherit" }}>{block}</p>
+                                                            : block
+                                                    ))}
+                                                </div>
                                             </div>
                                         </motion.div>
                                     )}

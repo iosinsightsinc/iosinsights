@@ -43,22 +43,122 @@ const specialties = [
     "Internal Family Systems (IFS)",
     "Somatic Therapy",
     "Play Therapy",
-    "Acceptance & Commitment (ACT)",
+    "Acceptance & Commitment Therapy (ACT)",
 ];
 
 const therapyModalities = [
-    { title: "Emotion-Focused Therapy (EFT)", content: "Content for Emotion-Focused Therapy will go here." },
-    { title: "Somatic Therapy", content: "Content for Somatic Therapy will go here." },
-    { title: "Internal Family Systems (IFS)", content: "Content for Internal Family Systems will go here." },
-    { title: "Acceptance & Commitment Therapy (ACT)", content: "Content for Acceptance & Commitment Therapy will go here." },
-    { title: "Trauma Focused-Cognitive Behavioural Therapy (TF-CBT)", content: "Content for Trauma Focused-Cognitive Behavioural Therapy will go here." },
-    { title: "Strengths Based Therapy", content: "Content for Strengths Based Therapy will go here." },
-    { title: "Solution-Focused Therapy", content: "Content for Solution-Focused Therapy will go here." },
-    { title: "Motivational Interviewing", content: "Content for Motivational Interviewing will go here." },
-    { title: "Thera-play (Level One Foundational)", content: "Content for Thera-play will go here." },
-    { title: "Trauma-Focused Expressive Arts Therapy", content: "Content for Trauma-Focused Expressive Arts Therapy will go here." },
-    { title: "Cognitive Processing Therapy (CPT)", content: "Content for Cognitive Processing Therapy will go here." },
-    { title: "Flash Therapy", content: "Content for Flash Therapy will go here." },
+    {
+        title: "Attachment-Based Therapy",
+        content: [
+            "Attachment-based therapy explores how our early and ongoing relational experiences shape the way we understand ourselves, connect with others, express our needs, and experience emotional safety.",
+            "Together, we explore the relational patterns and protective strategies you may have developed in response to experiences of connection, rejection, inconsistency, or disconnection. Through a supportive and attuned therapeutic relationship, we work toward developing new experiences of trust, emotional safety, vulnerability, and connection, both within yourself and in your relationships with others.",
+        ],
+        helpfulFor: "childhood emotional neglect, attachment wounds, relational trauma, fear of abandonment, difficulties with intimacy or trust, people-pleasing, boundary-setting, and recurring relationship patterns.",
+    },
+    {
+        title: "Emotion-Focused Therapy (EFT)",
+        content: [
+            "Emotion-Focused Therapy helps us better understand, experience, and work through our emotions rather than suppress, avoid, or become overwhelmed by them. Emotions provide valuable information about our needs, experiences, relationships, and sense of self.",
+            "In sessions, we explore the emotions beneath your reactions, identify unmet emotional and attachment needs, and work toward transforming painful emotional experiences. This may involve experiential exercises, guided reflection, or chair work to explore unresolved feelings and internal conflicts.",
+        ],
+        helpfulFor: "emotional regulation difficulties, attachment wounds, relationship patterns, grief, shame, self-criticism, anxiety, depression, and unresolved emotional experiences.",
+    },
+    {
+        title: "Somatic Therapy",
+        content: [
+            "Somatic therapy supports the connection between mind, body, emotion, and relationship. Sometimes we understand something logically, but our body is still carrying the alarm. Somatic therapy helps bridge the gap between intellectual understanding and felt emotional change.",
+            "In sessions, we gently explore bodily sensations, nervous system responses, and protective patterns through practices such as grounding, mindful awareness, movement, and breath. Rather than forcing emotional processing, we work at a pace that supports your sense of safety and capacity to experience difficult emotions.",
+        ],
+        helpfulFor: "trauma, chronic stress, anxiety, emotional overwhelm, shutdown, disconnection, hypervigilance, and difficulties feeling safe or present in your body.",
+    },
+    {
+        title: "Internal Family Systems (IFS)",
+        content: [
+            "Internal Family Systems is a compassionate, parts-based approach that recognizes the different parts of ourselves that carry emotions, beliefs, memories, and protective roles. One part of you may crave connection, while another fears vulnerability. One may want to rest, while another insists you keep going.",
+            "Rather than trying to eliminate these parts, we explore their intentions, the experiences that shaped them, and what they may be protecting. Through curiosity and compassion, we work toward developing a more trusting relationship with yourself, accessing your inner resources, and supporting the healing of vulnerable parts.",
+        ],
+        helpfulFor: "childhood trauma, attachment wounds, inner conflict, perfectionism, people-pleasing, procrastination, shame, self-criticism, and recurring emotional or behavioural patterns.",
+    },
+    {
+        title: "Acceptance & Commitment Therapy (ACT)",
+        content: [
+            "Acceptance and Commitment Therapy helps us develop a more flexible relationship with our thoughts, emotions, and internal experiences. Rather than focusing on eliminating uncomfortable feelings or challenging every difficult thought, ACT helps us learn how to make room for these experiences without allowing them to dictate our lives.",
+            "In sessions, we may explore mindfulness, personal values, patterns of avoidance, and practical ways to move toward what matters to you, even when discomfort is present. The goal is not to feel good all the time, but to build a meaningful life while making space for the full range of human experiences.",
+        ],
+        helpfulFor: "anxiety, depression, perfectionism, procrastination, chronic pain, emotional avoidance, life transitions, and feeling stuck or disconnected from personal values.",
+    },
+    {
+        title: "Trauma-Focused Cognitive Behavioural Therapy (TF-CBT)",
+        content: [
+            "Trauma-Focused Cognitive Behavioural Therapy is an evidence-based approach designed to support children and adolescents who have experienced trauma. It helps young people understand their experiences, develop emotional regulation skills, and gradually process difficult memories within a supportive therapeutic environment.",
+            "Sessions may include trauma psychoeducation, relaxation and coping strategies, emotional expression, exploration of trauma-related beliefs, and developmentally appropriate trauma narrative work. When appropriate and safe, caregivers are involved to strengthen understanding, communication, and emotional support outside of therapy.",
+        ],
+        helpfulFor: "childhood trauma, abuse, traumatic loss, exposure to violence, post-traumatic stress, trauma-related anxiety, avoidance, and feelings of guilt or shame.",
+    },
+    {
+        title: "Strengths-Based Therapy",
+        content: [
+            "Strengths-based therapy recognizes that you bring existing abilities, resources, resilience, and knowledge into the therapeutic process. Rather than focusing exclusively on difficulties or perceived deficits, this approach creates space to recognize what has helped you survive, adapt, and navigate life's challenges.",
+            "Together, we identify personal strengths, supportive relationships, cultural and community resources, and experiences of competence that may have been overlooked. We build upon these resources while acknowledging the very real challenges you may be experiencing.",
+        ],
+        helpfulFor: "low self-esteem, identity exploration, self-doubt, life transitions, neurodivergent experiences, burnout, and rebuilding a sense of confidence and agency.",
+    },
+    {
+        title: "Solution-Focused Therapy",
+        content: [
+            "Solution-Focused Therapy is a collaborative, goal-oriented approach that emphasizes possibilities for change. While acknowledging the challenges that bring you to therapy, it also explores what is already working, what you would like to be different, and what small steps might move you toward your preferred future.",
+            "Sessions may involve identifying exceptions to difficulties, exploring existing resources, imagining desired outcomes, and developing realistic, manageable goals. This approach recognizes that meaningful change does not always require resolving every aspect of a problem before moving forward.",
+        ],
+        helpfulFor: "everyday stressors, decision-making, life transitions, goal-setting, interpersonal difficulties, and navigating specific challenges or periods of uncertainty.",
+    },
+    {
+        title: "Motivational Interviewing (MI)",
+        content: [
+            "Motivational Interviewing is a collaborative, nonjudgmental approach that helps individuals explore their relationship with change. Sometimes we recognize that something needs to change while simultaneously feeling hesitant, uncertain, or attached to familiar ways of coping.",
+            "In sessions, we explore this ambivalence with curiosity, identify your personal motivations, and consider the benefits and challenges of making changes. Rather than telling you what you should do, this approach honours your autonomy and supports you in making decisions that align with your own values, goals, and readiness.",
+        ],
+        helpfulFor: "substance use, habit change, avoidance, difficulties with motivation, treatment engagement, health-related behaviours, and conflicting feelings about change.",
+    },
+    {
+        title: "Theraplay® (Level One Foundational Training)",
+        content: [
+            "Theraplay is an attachment-based, play-oriented approach that supports the development of secure, nurturing relationships between children and their caregivers. It recognizes that children often develop emotional safety and regulation through shared relational experiences rather than through words alone.",
+            "Theraplay-informed sessions incorporate playful, developmentally appropriate activities centred around four key dimensions: structure, engagement, nurture, and challenge. These experiences aim to strengthen connection, build trust, support co-regulation, and foster a child's sense of competence and belonging. Caregivers may also develop a deeper understanding of their child's emotional and relational needs.",
+        ],
+        helpfulFor: "attachment difficulties, parent-child relationship challenges, developmental trauma, emotional dysregulation, separation anxiety, and difficulties with trust or connection.",
+    },
+    {
+        title: "Trauma-Focused Expressive Arts Therapy",
+        content: [
+            "Trauma-Focused Expressive Arts Therapy incorporates creative expression into the therapeutic process, recognizing that some experiences are difficult to communicate through words alone.",
+            "Sessions may involve drawing, painting, collage, storytelling, movement, imagery, or other creative activities to explore emotions, experiences, identity, and internal worlds. The focus is not on artistic ability or producing something aesthetically pleasing, but on the process of expression, exploration, and meaning-making. Creative approaches can offer an accessible way to engage with difficult experiences while supporting emotional safety and personal choice.",
+        ],
+        helpfulFor: "trauma, grief, emotional overwhelm, difficulties expressing emotions verbally, identity exploration, and experiences that feel difficult to articulate.",
+    },
+    {
+        title: "Cognitive Processing Therapy (CPT)",
+        content: [
+            "Cognitive Processing Therapy is an evidence-based treatment for post-traumatic stress that explores how traumatic experiences can shape our beliefs about ourselves, others, and the world.",
+            "Following trauma, we may develop beliefs about safety, trust, responsibility, control, self-worth, or intimacy that continue to affect our daily lives. In CPT, we identify and examine these beliefs, sometimes referred to as stuck points, and work toward developing more balanced and compassionate perspectives. Sessions may involve guided discussions, structured reflection, and therapeutic worksheets.",
+        ],
+        helpfulFor: "PTSD, trauma-related guilt and shame, self-blame, difficulties with trust, negative self-beliefs, and persistent emotional distress following traumatic experiences.",
+    },
+    {
+        title: "Flash Technique (FT)",
+        content: [
+            "The Flash Technique is an emerging trauma-processing intervention designed to help reduce the emotional intensity associated with distressing memories while minimizing the need for prolonged, direct engagement with them.",
+            "During sessions, you are guided to briefly identify a distressing memory before shifting your attention toward a positive or engaging experience, alongside specific therapist-guided procedures. The approach may be incorporated into broader trauma therapy to support preparation for deeper processing or reduce distress associated with particular memories.",
+        ],
+        helpfulFor: "distressing memories, trauma-related triggers, intrusive recollections, and apprehension about engaging in more direct trauma-processing approaches. Research into its effectiveness is still developing.",
+    },
+    {
+        title: "Sandtray Therapy",
+        content: [
+            "Sandtray therapy is an experiential and expressive approach that uses sand, miniature figures, and symbolic objects to explore your inner world. It provides an opportunity to communicate experiences, emotions, relationships, and internal conflicts that may be difficult to put into words.",
+            "In sessions, you may be invited to create a scene representing an experience, relationship, memory, emotion, or different parts of yourself. Together, we explore its meaning with curiosity, without imposing interpretations or expectations. Sandtray therapy can be integrated with attachment-based, somatic, emotion-focused, and parts-based approaches and is suitable for children, adolescents, and adults.",
+        ],
+        helpfulFor: "trauma, attachment wounds, grief, family and relationship difficulties, identity exploration, inner conflict, and experiences that are difficult to access or express through traditional talk therapy.",
+    },
 ];
 
 const education = [
@@ -69,7 +169,10 @@ const education = [
 ];
 
 const inProgressCerts = [
-    { title: "ADHD Certified Clinical Services Provider (ADHD-CCSP) certification", content: "Detailed content about this ADHD certification will be added here as it progresses." },
+    {
+        title: "ADHD Certified Clinical Services Provider (ADHD-CCSP) certification",
+        content: "I am currently pursuing the ADHD Certified Clinical Services Provider (ADHD-CCSP) certification. This training is deepening my knowledge of ADHD across the lifespan, including assessment and evidence-based support.",
+    },
 ];
 
 export default function MyApproach() {
@@ -281,16 +384,27 @@ export default function MyApproach() {
                 transition={{ duration: 0.8 }}
                 className="max-w-5xl mx-auto px-6 pb-24"
             >
-                <div style={{
-                    backgroundColor: "var(--color-cream-dark)", borderRadius: "1.5rem",
-                    padding: "3.5rem", border: "1px solid var(--color-lilac)",
-                }}>
+                <div
+                    className="p-6 md:p-14"
+                    style={{
+                        backgroundColor: "var(--color-cream-dark)", borderRadius: "1.5rem",
+                        border: "1px solid var(--color-lilac)",
+                    }}
+                >
                     <h2 style={{
                         fontFamily: "var(--font-serif)", fontSize: "clamp(1.8rem, 3vw, 2.4rem)",
-                        color: "var(--color-text-dark)", marginBottom: "2rem", lineHeight: 1.2
+                        color: "var(--color-text-dark)", marginBottom: "1.25rem", lineHeight: 1.2
                     }}>
                         Therapeutic Modalities & Training
                     </h2>
+                    <div className="space-y-4" style={{ marginBottom: "2rem" }}>
+                        <p style={{ color: "var(--color-text-muted)", fontWeight: 300, fontSize: "1.1rem", lineHeight: 1.8 }}>
+                            Rather than working from a single therapeutic framework, I draw from a range of approaches that consider the interconnectedness of our thoughts, emotions, bodies, relationships, and lived experiences.
+                        </p>
+                        <p style={{ color: "var(--color-text-muted)", fontWeight: 300, fontSize: "1.1rem", lineHeight: 1.8 }}>
+                            Below are some of the therapeutic modalities and specialized training that inform my work. Together, we can explore which approaches best align with your needs, goals, preferences, and readiness.
+                        </p>
+                    </div>
                     <div className="flex flex-col gap-4">
                         {therapyModalities.map((item, i) => {
                             const isOpen = openModality === i;
@@ -307,6 +421,7 @@ export default function MyApproach() {
                                 >
                                     <button 
                                         onClick={() => setOpenModality(isOpen ? null : i)}
+                                        aria-expanded={isOpen}
                                         className="w-full text-left flex justify-between items-center px-6 py-5 cursor-pointer"
                                     >
                                         <div className="flex items-center gap-3">
@@ -347,7 +462,14 @@ export default function MyApproach() {
                                                         lineHeight: 1.8 
                                                     }}
                                                 >
-                                                    {item.content}
+                                                    <div className="space-y-4">
+                                                        {item.content.map((para, j) => (
+                                                            <p key={j} style={{ fontSize: "inherit", lineHeight: "inherit" }}>{para}</p>
+                                                        ))}
+                                                        <p style={{ fontSize: "inherit", lineHeight: "inherit" }}>
+                                                            <strong style={{ fontWeight: 600 }}>May be helpful for:</strong> {item.helpfulFor}
+                                                        </p>
+                                                    </div>
                                                 </div>
                                             </motion.div>
                                         )}
@@ -402,6 +524,7 @@ export default function MyApproach() {
                                     >
                                         <button 
                                             onClick={() => setOpenInProgress(isOpen ? null : i)}
+                                            aria-expanded={isOpen}
                                             className="w-full text-left flex justify-between items-center px-6 py-5 cursor-pointer"
                                         >
                                             <div className="flex items-center gap-3">
@@ -493,7 +616,7 @@ export default function MyApproach() {
                     Ready to Begin Your Journey?
                 </h2>
                 <p style={{ color: "rgba(252, 246, 242,0.65)", fontWeight: 300, maxWidth: "500px", margin: "0 auto 2.5rem", fontSize: "1.05rem", lineHeight: 1.9 }}>
-                    Book a free 15-minute consultation to see if we're the right fit for your healing journey.
+                    Book a free 15-minute telephone call to see if we're the right fit for your healing journey.
                 </p>
                 <a href="https://iosinsights.janeapp.com/" target="_blank" rel="noreferrer" className="btn-light">
                     Connect with Me

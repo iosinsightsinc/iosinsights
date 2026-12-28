@@ -239,13 +239,9 @@ You'll receive a detailed written report with specific, practical recommendation
                 title: "Autism Spectrum Evaluations",
                 content: "Nuanced, neurodiversity-affirming assessments designed to identify autism spectrum conditions across the lifespan. We focus on understanding your unique social, communication, and sensory processing patterns rather than deficit-based models.",
             },
-            {
-                title: "Add your own custom assessment here",
-                content: "You can easily add new types of assessments by copying this format in the code.",
-            },
         ],
         howItWorks: [
-            "Schedule a free 15-minute consultation to discuss your needs and assessment format (in-person or remote).",
+            "Schedule a free 15-minute telephone call to discuss your needs and assessment format (in-person or remote).",
             "Initial intake interview to clarify concerns and tailor the assessment plan.",
             "Administer standardized psychological tests via clinic or secure online platforms.",
             "Clinical observation and in-depth behavioural assessment.",
@@ -301,19 +297,19 @@ For those dealing with workplace injury or disability, we provide psychological 
         specificAssessments: [
             {
                 title: "Psychoeducational Groups",
-                content: "More information coming soon. Check back later for updates.",
+                content: "Psychoeducational groups provide a supportive environment to learn more about mental health, develop practical skills, and connect with others who may share similar experiences. Groups may incorporate guided discussions, experiential activities, self-reflection, and therapeutic tools to support personal growth and emotional well-being.\n\nTopics may include emotional regulation, nervous system awareness, attachment and relationships, trauma, neurodivergence, self-esteem, boundaries, and self-compassion.",
             },
             {
-                title: "Virtual Groups / Workshops",
-                content: "More information coming soon. Check back later for updates.",
+                title: "Virtual Groups & Workshops",
+                content: "Virtual groups and workshops offer an accessible and flexible way to engage in learning, self-exploration, and personal growth from the comfort of your own space.\n\nOfferings may include interactive workshops, guided discussions, experiential exercises, and practical strategies for navigating emotional, relational, and everyday challenges. Depending on the topic, workshops may be offered as standalone sessions or as part of a multi-week series.",
             },
             {
-                title: "Parent Groups",
-                content: "More information coming soon. Check back later for updates.",
+                title: "Parent & Caregiver Groups",
+                content: "Parenting can bring both meaningful moments of connection and experiences of uncertainty, overwhelm, and frustration. These groups offer a supportive, nonjudgmental space for parents and caregivers to better understand their children's emotional, developmental, and relational needs while also attending to their own well-being.\n\nGrounded in attachment, trauma-informed care, and interpersonal neurobiology, topics may include co-regulation, strengthening parent-child connection, navigating challenging behaviours, supporting neurodivergent children, understanding childhood trauma, and developing responsive parenting strategies.",
             },
             {
                 title: "More Coming Soon...",
-                content: "Additional group offerings will be announced shortly. Check back later for updates.",
+                content: "iOS Insights is continuing to develop group and workshop offerings that create opportunities for connection, learning, healing, and growth beyond individual therapy.\n\nFuture offerings may include specialized therapeutic groups, experiential workshops, creative and expressive arts experiences, and educational opportunities for individuals, parents, and caregivers.\n\nCheck back for upcoming offerings, or get in touch to express interest in a particular topic.",
             },
         ],
         howItWorks: [
@@ -495,7 +491,7 @@ export default function ServicePage() {
                             fontFamily: "var(--font-serif)", fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
                             color: "var(--color-text-dark)", lineHeight: 1.2, marginBottom: "2rem"
                         }}>
-                            {slug === "workshops" ? "Upcoming Groups & Workshops" : "What We Assess For"}
+                            {slug === "workshops" ? "Groups & Workshops" : "What We Assess For"}
                         </h2>
 
                         <div className="space-y-4">
@@ -541,9 +537,13 @@ export default function ServicePage() {
                                         >
                                             <div className="px-6 pb-6 text-left">
                                                 <div style={{ height: "1px", backgroundColor: "rgba(217, 187, 186,0.3)", marginBottom: "1.5rem" }} />
-                                                <p style={{ color: "var(--color-text-muted)", fontSize: "1.1rem", lineHeight: 1.8, fontWeight: 300 }}>
-                                                    {assessment.content}
-                                                </p>
+                                                <div className="space-y-4">
+                                                    {assessment.content.split("\n\n").map((para, j) => (
+                                                        <p key={j} style={{ color: "var(--color-text-muted)", fontSize: "1.1rem", lineHeight: 1.8, fontWeight: 300 }}>
+                                                            {para}
+                                                        </p>
+                                                    ))}
+                                                </div>
                                             </div>
                                         </motion.div>
                                     </div>
@@ -664,7 +664,7 @@ export default function ServicePage() {
                     Ready to Begin?
                 </h2>
                 <p style={{ color: "rgba(252, 246, 242,0.7)", fontWeight: 400, maxWidth: "560px", margin: "0 auto 2.5rem", fontSize: "1.2rem", lineHeight: 1.9 }}>
-                    Book a free 15-minute consultation to see if we're the right match for your unique journey toward healing.
+                    Book a free 15-minute telephone call to see if we're the right match for your unique journey toward healing.
                 </p>
                 <a href="https://iosinsights.janeapp.com/" target="_blank" rel="noreferrer" className="btn-light">
                     Connect with Me
