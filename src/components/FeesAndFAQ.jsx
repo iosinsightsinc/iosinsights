@@ -12,6 +12,11 @@ const noteStyle = {
     fontSize: "0.95rem", lineHeight: 1.8,
 };
 
+const noteLinkStyle = {
+    color: "var(--color-wine-dark)", fontWeight: 500,
+    textDecoration: "underline", textUnderlineOffset: "3px",
+};
+
 const individualFees = [
     {
         title: "Virtual Meet & Greet",
@@ -439,7 +444,7 @@ export default function FeesAndFAQ() {
                 </div>
             </motion.div>
 
-            {/* A Note About Fees & Accessibility */}
+            {/* Fees & Financial Accessibility */}
             <div className="max-w-5xl mx-auto px-6 md:px-12 pt-20">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -457,31 +462,39 @@ export default function FeesAndFAQ() {
                         fontFamily: "var(--font-serif)", fontSize: "1.5rem",
                         color: "var(--color-text-dark)", marginBottom: "1rem", lineHeight: 1.2,
                     }}>
-                        A Note About Fees & Accessibility
+                        Fees & Financial Accessibility
                     </h3>
                     <div className="space-y-4">
                         <p style={noteStyle}>
-                            I recognize that the financial cost of therapy can create meaningful barriers to accessing and maintaining psychological care. Since establishing iOS Insights INC in 2023, I have intentionally maintained my original service fees, despite increasing operational costs and professional fee recommendations.
-                        </p>
-                        <p style={noteStyle}>
-                            As my practice has continued to grow, so too have the administrative, operational, and professional demands associated with providing comprehensive psychological services. Effective January 1, 2027, fees have been adjusted to better reflect these evolving demands and support the long-term sustainability of my practice.
-                        </p>
-                        <p style={noteStyle}>
-                            These adjustments take into consideration the{" "}
+                            I recognize that the financial cost of therapy can create significant barriers to accessing and maintaining psychological care. My service fees are informed by the{" "}
                             <a
                                 href="https://psychologistsassociation.ab.ca/recommended-fee-schedule"
                                 target="_blank"
                                 rel="noreferrer"
-                                style={{ color: "var(--color-wine-dark)", fontWeight: 500, textDecoration: "underline", textUnderlineOffset: "3px" }}
+                                style={{ ...noteLinkStyle, fontStyle: "italic" }}
                             >
                                 Psychologists’ Association of Alberta's Recommended Fee Schedule
                             </a>, alongside the increasing costs of maintaining a sustainable private practice.
                         </p>
                         <p style={noteStyle}>
-                            I recognize that changes in fees may impact clients differently, particularly those navigating financial constraints or limited insurance coverage. This decision has been made thoughtfully, with consideration for both the accessibility of services and the resources necessary to maintain high-quality psychological care.
+                            My commitment to providing compassionate, collaborative, trauma-informed, and individualized care remains unchanged.
+                        </p>
+                        <h4 style={{
+                            fontFamily: "var(--font-serif)", fontSize: "1.2rem", fontStyle: "italic",
+                            color: "var(--color-text-dark)", lineHeight: 1.2, paddingTop: "0.75rem",
+                        }}>
+                            Sliding Scale Services
+                        </h4>
+                        <p style={noteStyle}>
+                            To support financial accessibility, I offer a limited number of sliding scale spaces for individuals experiencing financial constraints. Reduced rates may be available for 6–12 sessions, depending on your individual circumstances and availability.
                         </p>
                         <p style={noteStyle}>
-                            My commitment to providing compassionate, collaborative, trauma-informed, and individualized care remains unchanged.
+                            Offering sliding scale rates on a time-limited basis allows me to balance continuity of care with the opportunity to extend financial support to others who may also benefit from reduced-fee services.
+                        </p>
+                        <p style={noteStyle}>
+                            If financial circumstances are a barrier to accessing therapy, I encourage you to reach out to me at{" "}
+                            <a href="mailto:info@iosinsights.ca" style={noteLinkStyle}>info@iosinsights.ca</a>{" "}
+                            to discuss sliding scale availability.
                         </p>
                     </div>
                 </motion.div>
